@@ -11,14 +11,14 @@
   color-scheme: light;
   --background: #eff3fa;
   --surface: #fff;
-  --ink: #132847;
-  --muted: #51637e;
+  --ink: #172033;
+  --muted: #24334b;
   --line: #dce4ef;
   --accent: #2453bf;
   --accent-dark: #18439e;
   --light-blue: #edf3ff;
   --navy: #0a3d85;
-  --green: #206953;
+  --green: #007c41;
   --amber: #735114;
   --red: #a42e35;
   --shadow: 0 10px 32px #1d38610a;
@@ -32,7 +32,7 @@ h1, h2, h3, p { margin: 0; }
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
-button:disabled { cursor: default; opacity: .48; }
+button:disabled { cursor: default; }
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
   outline: 3px solid #79a3fb;
   outline-offset: 2px;
@@ -102,7 +102,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; min-height: 27px; }
 .panel-heading h2, .preview-top h2 { font-size: 1.06rem; line-height: 1.35; }
 .save-status, .count { color: var(--muted); font-size: .8125rem; font-weight: 500; white-space: nowrap; }
-.save-status[data-state="saving"] { opacity: .78; }
 .save-status[data-state="saved"]::before {
   content: "✓"; display: inline-block; margin-inline-end: .3em; font-weight: 750; color: var(--green);
   animation: check-in .22s ease-out both;
@@ -118,7 +117,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   width: 100%; min-width: 0; min-height: 43px; border-radius: 8px; padding: 9px 11px;
   border: 1px solid #cdd8e8; background: #fcfdff; color: var(--ink); font-size: 1rem;
 }
-.field input::placeholder, .field textarea::placeholder { color: #6b7c95; font-size: .875rem; }
 .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--red); }
 .field textarea { resize: vertical; }
 .field select {
@@ -127,7 +125,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   background-position: calc(100% - 16px) 51%, calc(100% - 11px) 51%;
   background-size: 5px 5px; background-repeat: no-repeat;
 }
-.empty-parts { padding: 16px 14px; color: var(--muted); font-size: .875rem; border-radius: 8px; background: #f6f8fc; }
+.usb-details { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.usb-details summary { color: var(--ink); cursor: pointer; font-size: .875rem; font-weight: 650; }
+.usb-details[open] summary { margin-bottom: 8px; }
+.usb-details select { max-width: 18rem; }
+.button.quiet:disabled { background: #eef2f8; }
 .parts { display: grid; gap: 10px; }
 .part { min-width: 0; border: 1px solid var(--line); border-radius: 10px; }
 .part-toggle {
@@ -184,9 +186,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .paper-work { margin: 0; padding: 2px 7px; list-style: none; border: 1px solid #e1e9f4; border-radius: 5px; font-size: .8125rem; }
 .paper-work li { padding: 3px 0; }
 .paper-work li + li { border-top: 1px solid #e1e9f4; }
-.paper-info h4, .paper-notes h4 { margin: 0 0 3px; font-size: .825rem; }
+.paper-info h4, .paper-notes h4 { margin: 0 0 5px; font-size: .825rem; color: var(--navy); }
 .paper-info p, .paper-notes p { white-space: pre-wrap; }
-.paper-info .placeholder { color: var(--muted); }
 .paper-notes {
   margin-top: 11px; padding: 9px 10px; border-radius: 6px;
   background: #fff8e8; color: #634a18; border: 1px solid #f0e3c8;
@@ -200,19 +201,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .paper-part[data-status="owned"] { background: #f3f6fb; }
 .paper-part[data-status="conditional"] { background: #fffbf0; }
 .paper-part h4 { margin: 0; display: flex; align-items: start; gap: 6px; font-size: .875rem; line-height: 1.45; }
-.paper-part .part-index { width: 19px; height: 20px; border-radius: 4px; font-size: .75rem; }
-.paper-product { font-size: .8125rem; color: #233e67; font-weight: 650; }
+.paper-part .part-index { width: 19px; height: 20px; border-radius: 4px; font-size: .75rem; color: #fff; background: var(--navy); }
+.paper-product { margin: 2px 0 2px 25px; font-size: .8125rem; color: var(--ink); font-weight: 650; }
 .paper-part img { width: 100%; height: 127px; object-fit: contain; padding: 4px; border: 1px solid #edf0f4; border-radius: 4px; background: white; }
-.paper-image-placeholder { display: grid; place-items: center; width: 100%; height: 127px; border: 1px solid #edf0f4; border-radius: 4px; color: var(--muted); font-size: .8125rem; }
+.paper-image-slot { width: 100%; height: 127px; border: 1px solid #edf0f4; border-radius: 4px; }
 .paper-reason-label { color: var(--navy); font-size: .8125rem; }
 .paper-part p { font-size: .8125rem; white-space: pre-wrap; }
 .paper-part .paper-condition { color: var(--amber); }
-.paper-part .paper-status { margin-top: auto; padding-top: 4px; color: #415677; }
+.paper-actions { display: flex; flex-wrap: wrap; gap: 5px 8px; align-items: center; margin-top: auto; padding-top: 4px; }
+.paper-part .paper-status { color: var(--ink); }
 .paper-product-link {
   display: inline-flex; align-items: center; min-height: 32px; padding: 3px 8px; border-radius: 5px;
   color: white; background: var(--green); font-size: .8125rem; font-weight: 700; text-decoration: none;
 }
-.paper-empty { padding: 14px 0; color: var(--muted); font-size: .8125rem; }
 .paper-footer {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   margin-top: auto; padding-top: 18px; color: var(--muted); font-size: .775rem;
@@ -338,46 +339,23 @@ dialog::backdrop { background: #0d1e3b70; backdrop-filter: blur(2px); }
         <div class="field-grid">
           <label class="field" for="vehicle">
             <span>車種 <span class="required">必須</span></span>
-            <input id="vehicle" name="vehicle" placeholder="N-BOX カスタム" maxlength="70" required>
+            <input id="vehicle" name="vehicle" maxlength="70" required>
           </label>
           <label class="field" for="vehicle-code">
             <span>型式</span>
-            <input id="vehicle-code" name="vehicleCode" placeholder="6BA-JF5" maxlength="45">
+            <input id="vehicle-code" name="vehicleCode" maxlength="45">
           </label>
           <label class="field" for="year">
             <span>年式・初度登録</span>
-            <input id="year" name="year" placeholder="2025年5月" maxlength="45">
+            <input id="year" name="year" maxlength="45">
           </label>
           <label class="field" for="device">
             <span>取付機器の型番</span>
-            <input id="device" name="device" placeholder="AVIC-RL722" maxlength="70">
-          </label>
-          <label class="field" for="device-size">
-            <span>取付機器のサイズ</span>
-            <input id="device-size" name="deviceSize" placeholder="1DIN／モニター11型" maxlength="70">
-          </label>
-          <label class="field" for="vehicle-size">
-            <span>車両側サイズ</span>
-            <input id="vehicle-size" name="vehicleSize" placeholder="180mm／200mm 2DIN" maxlength="70">
-          </label>
-          <label class="field" for="equipment">
-            <span>車両仕様・装備</span>
-            <input id="equipment" name="equipment" placeholder="オーディオレス、純正リアカメラ付き" maxlength="125">
-          </label>
-          <label class="field" for="usb">
-            <span>純正USB</span>
-            <select id="usb" name="usb">
-              <option value="unknown">未確認</option>
-              <option value="absent">純正USBなし</option>
-              <option value="reuse">流用可</option>
-              <option value="adapter">変換部品で流用可</option>
-              <option value="unavailable">流用不可</option>
-              <option value="na">対象外</option>
-            </select>
+            <input id="device" name="device" maxlength="70">
           </label>
           <label class="field wide" for="work">
             <span>作業内容・引き続き使う機能</span>
-            <textarea id="work" name="work" rows="2" maxlength="240" placeholder="楽ナビに交換し、純正リアカメラとステアリングスイッチを使用"></textarea>
+            <textarea id="work" name="work" rows="2" maxlength="240"></textarea>
           </label>
         </div>
       </section>
@@ -388,14 +366,27 @@ dialog::backdrop { background: #0d1e3b70; backdrop-filter: blur(2px); }
           <button type="button" id="add-part" class="button add">＋ 部品を追加</button>
         </div>
         <div id="parts" class="parts"></div>
-        <p id="empty-parts" class="empty-parts">購入品や今回使用する持込品を追加できます。</p>
+        <details class="usb-details">
+          <summary>純正USBの確認</summary>
+          <label class="field" for="usb">
+            <span class="visually-hidden">純正USBの流用可否</span>
+            <select id="usb" name="usb">
+              <option value="unknown">未確認</option>
+              <option value="absent">純正USBなし</option>
+              <option value="reuse">流用可</option>
+              <option value="adapter">変換部品で流用可</option>
+              <option value="unavailable">流用不可</option>
+              <option value="na">対象外</option>
+            </select>
+          </label>
+        </details>
       </section>
 
       <section class="panel" aria-labelledby="notes-heading">
         <div class="panel-heading"><h2 id="notes-heading">お客様への注意</h2></div>
         <label class="field" for="notes">
           <span class="visually-hidden">お客様への注意</span>
-          <textarea id="notes" name="notes" rows="3" maxlength="420" placeholder="購入前にご確認いただきたい条件や、取付後の使い方など"></textarea>
+          <textarea id="notes" name="notes" rows="3" maxlength="420"></textarea>
         </label>
       </section>
     </form>
@@ -786,15 +777,7 @@ const PART_STATUS = {
   conditional: { label: "条件付き", pdf: "条件付き" },
 };
 
-const USB_STATUS = {
-  unknown: "未確認",
-  absent: "純正USBなし",
-  reuse: "流用可",
-  adapter: "変換部品で流用可",
-  unavailable: "流用不可",
-};
-
-const DRAFT_FIELDS = ["vehicle", "vehicleCode", "year", "equipment", "usb", "device", "deviceSize", "vehicleSize", "work", "notes"];
+const DRAFT_FIELDS = ["vehicle", "vehicleCode", "year", "device", "work", "usb", "notes"];
 
 function newDraft() {
   return {
@@ -802,11 +785,8 @@ function newDraft() {
     vehicle: "",
     vehicleCode: "",
     year: "",
-    equipment: "",
     usb: "unknown",
     device: "",
-    deviceSize: "",
-    vehicleSize: "",
     work: "",
     notes: "",
     parts: [],
@@ -850,11 +830,14 @@ function vehicleRows(draft) {
     ["型式", draft.vehicleCode],
     ["年式・初度登録", draft.year],
     ["取付予定機器", draft.device],
-    ["取付機器のサイズ", draft.deviceSize],
-    ["車両側サイズ", draft.vehicleSize],
-    ["車両仕様・装備", draft.equipment],
-    ["純正USB", USB_STATUS[draft.usb]],
   ].filter(([, value]) => value?.trim()).map(([label, value]) => [label, value.trim()]);
+}
+
+function customerPartStatus(part) {
+  const quantity = part.quantity.trim();
+  if (part.status === "purchase" && quantity.normalize("NFKC") === "1") return "";
+  const label = part.status === "purchase" ? "" : PART_STATUS[part.status].pdf;
+  return [label, quantity ? "数量 " + quantity : ""].filter(Boolean).join(" ／ ");
 }
 
 function workRows(draft) {
@@ -958,8 +941,7 @@ const CARD_PADDING = 10;
 const IMAGE_HEIGHT = 108;
 const MAX_BYTES = 5_000_000;
 
-const ink = "#193151";
-const muted = "#465b79";
+const ink = "#172033";
 const navy = "#0a3d85";
 const white = "#ffffff";
 const line = "#d9e3ef";
@@ -1252,7 +1234,7 @@ function newCard(part, index, font, imageRow) {
     : [];
   const url = validProductUrl(part.url);
   const actionWidth = url ? font.width("商品ページを開く", 9.4) + 27 : 0;
-  const status = textLines(PART_STATUS[part.status].pdf + " ／ 数量 " + part.quantity.trim(), font, 9.5, width - actionWidth);
+  const status = textLines(customerPartStatus(part), font, 9.5, width - actionWidth);
   const actionHeight = Math.max(url ? 19 : 0, status.length * 12.5);
   const headingHeight = Math.max(name.length * 15.5 + 1, 25);
   const productHeight = product.length ? 2 + product.length * 13 : 0;
@@ -1297,9 +1279,6 @@ function drawCard(page, card, x, top, row, imageRow, getImage) {
       const width = part.image.width * scale;
       const height = part.image.height * scale;
       page.image(getImage(part.image), left + (insideWidth - width) / 2, imageTop + (frameHeight - height) / 2, width, height);
-    } else {
-      const placeholder = "画像なし";
-      page.text(placeholder, left + (insideWidth - page.font.width(placeholder, 9.2)) / 2, imageTop + frameHeight / 2 - 5, 9.2, muted);
     }
     y += IMAGE_HEIGHT + 6;
   }
@@ -1316,7 +1295,7 @@ function drawCard(page, card, x, top, row, imageRow, getImage) {
   }
   const controlsTop = top + rowHeight - CARD_PADDING - card.actionHeight;
   const statusOffset = (card.actionHeight - card.status.length * 12.5) / 2;
-  page.textLines(card.status, left + card.actionWidth, controlsTop + statusOffset + 1, 9.5, 12.5, muted, true);
+  page.textLines(card.status, left + card.actionWidth, controlsTop + statusOffset + 1, 9.5, 12.5, ink, true);
   if (card.url) page.button("商品ページを開く", card.url, left, controlsTop + (card.actionHeight - 19) / 2);
 }
 
@@ -1458,7 +1437,7 @@ async function buildPartsPdf(draft, assets, created = new Date()) {
 
   pages.forEach((item, index) => {
     const label = "作成日：" + formatDate(created);
-    item.text(label, MARGIN, HEIGHT - 33, 9.2, muted);
+    item.text(label, MARGIN, HEIGHT - 33, 9.2, ink);
     const pageNumber = (index + 1) + " / " + pages.length;
     const footerWidth = 45;
     const footerX = WIDTH - MARGIN - footerWidth;
@@ -1661,7 +1640,6 @@ function partField(part, name, title, options = {}) {
   } else {
     if (options.type) input.type = options.type;
     if (options.limit) input.maxLength = options.limit;
-    if (options.placeholder) input.placeholder = options.placeholder;
     if (options.tag === "textarea") input.rows = options.rows || 2;
   }
   input.value = part[name];
@@ -1778,16 +1756,16 @@ function renderParts() {
     toggle.setAttribute("aria-controls", body.id);
     const fields = element("div", "field-grid");
     const condition = partField(part, "condition", "準備する条件", {
-      wide: true, tag: "textarea", limit: 200, placeholder: "例：純正USB端子を流用する場合",
+      wide: true, tag: "textarea", limit: 200,
     });
     condition.hidden = part.status !== "conditional";
     fields.append(
-      partField(part, "name", "部品名", { limit: 100, placeholder: "純正バックカメラ接続アダプター" }),
+      partField(part, "name", "部品名", { limit: 100 }),
       partField(part, "status", "区分", { tag: "select" }),
-      partField(part, "manufacturer", "メーカー", { limit: 65, placeholder: "データシステム" }),
-      partField(part, "model", "型番", { limit: 85, placeholder: "RCA119H" }),
-      partField(part, "quantity", "数量", { limit: 24, placeholder: "1セット" }),
-      partField(part, "url", "商品URL", { limit: 1600, type: "url", placeholder: "https://…" }),
+      partField(part, "manufacturer", "メーカー", { limit: 65 }),
+      partField(part, "model", "型番", { limit: 85 }),
+      partField(part, "quantity", "数量", { limit: 24 }),
+      partField(part, "url", "商品URL", { limit: 1600, type: "url" }),
       partField(part, "reason", "用途・お客様への補足", { wide: true, tag: "textarea", limit: 260 }),
       condition,
     );
@@ -1821,15 +1799,13 @@ function renderParts() {
 
   partsContainer.replaceChildren(...cards);
   document.querySelector("#part-count").textContent = draft.parts.length + "件";
-  document.querySelector("#empty-parts").hidden = draft.parts.length > 0;
 }
 
 function paperInfo(label, rows, table) {
   const box = element("div", "paper-info");
   box.append(element("h4", "", label));
-  if (!rows.length) {
-    box.append(element("p", "placeholder", "入力すると表示されます"));
-  } else if (table) {
+  if (!rows.length) return box;
+  if (table) {
     const list = element("dl", "paper-table");
     for (const [key, value] of rows) {
       list.append(element("dt", "", key), element("dd", "", value));
@@ -1856,9 +1832,7 @@ function renderPreview() {
   }
   const parts = customerParts(draft);
   content.push(element("h4", "paper-parts-title", partsHeading(parts)));
-  if (!parts.length) {
-    content.push(element("p", "paper-empty", "部品を入力するとカードが表示されます。"));
-  } else {
+  if (parts.length) {
     const grid = element("div", "paper-grid");
     const hasImages = parts.some((part) => part.image);
     parts.forEach((part, index) => {
@@ -1875,7 +1849,7 @@ function renderPreview() {
         image.alt = part.name.trim() || "商品画像";
         card.append(image);
       } else if (hasImages) {
-        card.append(element("div", "paper-image-placeholder", "画像なし"));
+        card.append(element("div", "paper-image-slot"));
       }
       if (part.reason.trim()) {
         card.append(element("strong", "paper-reason-label", "必要な理由"), element("p", "", part.reason.trim()));
@@ -1883,15 +1857,19 @@ function renderPreview() {
       if (part.status === "conditional" && part.condition.trim()) {
         card.append(element("p", "paper-condition", "条件：" + part.condition.trim()));
       }
-      const status = PART_STATUS[part.status].pdf + (part.quantity.trim() ? " ／ 数量 " + part.quantity.trim() : "");
-      card.append(element("p", "paper-status", status));
+      const status = customerPartStatus(part);
       const url = validProductUrl(part.url);
-      if (url) {
-        const link = element("a", "paper-product-link", "商品ページを開く");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        card.append(link);
+      if (url || status) {
+        const actions = element("div", "paper-actions");
+        if (url) {
+          const link = element("a", "paper-product-link", "商品ページを開く");
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          actions.append(link);
+        }
+        if (status) actions.append(element("p", "paper-status", status));
+        card.append(actions);
       }
       grid.append(card);
     });
