@@ -125,10 +125,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   background-position: calc(100% - 16px) 51%, calc(100% - 11px) 51%;
   background-size: 5px 5px; background-repeat: no-repeat;
 }
-.usb-details { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
-.usb-details summary { color: var(--ink); cursor: pointer; font-size: .875rem; font-weight: 650; }
-.usb-details[open] summary { margin-bottom: 8px; }
-.usb-details select { max-width: 18rem; }
 .button.quiet:disabled { background: #eef2f8; }
 .parts { display: grid; gap: 10px; }
 .part { min-width: 0; border: 1px solid var(--line); border-radius: 10px; }
@@ -366,20 +362,6 @@ dialog::backdrop { background: #0d1e3b70; backdrop-filter: blur(2px); }
           <button type="button" id="add-part" class="button add">＋ 部品を追加</button>
         </div>
         <div id="parts" class="parts"></div>
-        <details class="usb-details">
-          <summary>純正USBの確認</summary>
-          <label class="field" for="usb">
-            <span class="visually-hidden">純正USBの流用可否</span>
-            <select id="usb" name="usb">
-              <option value="unknown">未確認</option>
-              <option value="absent">純正USBなし</option>
-              <option value="reuse">流用可</option>
-              <option value="adapter">変換部品で流用可</option>
-              <option value="unavailable">流用不可</option>
-              <option value="na">対象外</option>
-            </select>
-          </label>
-        </details>
       </section>
 
       <section class="panel" aria-labelledby="notes-heading">
@@ -777,7 +759,7 @@ const PART_STATUS = {
   conditional: { label: "条件付き", pdf: "条件付き" },
 };
 
-const DRAFT_FIELDS = ["vehicle", "vehicleCode", "year", "device", "work", "usb", "notes"];
+const DRAFT_FIELDS = ["vehicle", "vehicleCode", "year", "device", "work", "notes"];
 
 function newDraft() {
   return {
@@ -785,7 +767,6 @@ function newDraft() {
     vehicle: "",
     vehicleCode: "",
     year: "",
-    usb: "unknown",
     device: "",
     work: "",
     notes: "",
@@ -811,8 +792,7 @@ function newPart() {
 
 function hasDraftContent(draft) {
   return draft.parts.some(isPopulatedPart)
-    || DRAFT_FIELDS.some((field) => field !== "usb" && draft[field].trim())
-    || draft.usb !== "unknown";
+    || DRAFT_FIELDS.some((field) => draft[field].trim());
 }
 
 function isPopulatedPart(part) {
@@ -2025,7 +2005,7 @@ async function exportPdf() {
 
 for (const name of DRAFT_FIELDS) {
   const input = editor.elements[name];
-  input.addEventListener(name === "usb" ? "change" : "input", () => {
+  input.addEventListener("input", () => {
     draft[name] = input.value;
     input.removeAttribute("aria-invalid");
     changed();
