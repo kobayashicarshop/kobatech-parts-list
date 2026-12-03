@@ -350,7 +350,7 @@ dialog::backdrop { background: #0d1e3b70; backdrop-filter: blur(2px); }
             <input id="device" name="device" maxlength="70">
           </label>
           <label class="field wide" for="work">
-            <span>作業内容・引き続き使う機能</span>
+            <span>備考</span>
             <textarea id="work" name="work" rows="2" maxlength="240"></textarea>
           </label>
         </div>
@@ -1344,7 +1344,7 @@ async function buildPartsPdf(draft, assets, created = new Date()) {
     const tableX = MARGIN;
     const workX = MARGIN + metaWidth + metaGap;
     page.text("車両情報", tableX, top, 11.3, navy, true);
-    page.text("作業内容", workX, top, 11.3, navy, true);
+    page.text("備考", workX, top, 11.3, navy, true);
     const tableTop = top + 22;
     let y = tableTop;
     for (const [label, value] of vehicleRows(draft)) {
@@ -1803,7 +1803,7 @@ function renderPreview() {
   const heading = element("div", "paper-head");
   heading.append(element("h3", "", pdfTitle(draft)));
   const details = element("div", "paper-meta");
-  details.append(paperInfo("車両情報", vehicleRows(draft), true), paperInfo("作業内容", workRows(draft), false));
+  details.append(paperInfo("車両情報", vehicleRows(draft), true), paperInfo("備考", workRows(draft), false));
   const content = [heading, details];
   if (draft.notes.trim()) {
     const notes = element("div", "paper-notes");
